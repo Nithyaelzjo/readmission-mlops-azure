@@ -9,7 +9,7 @@ from sklearn.model_selection import train_test_split
 FEATURES = [
     "time_in_hospital", "num_lab_procedures", "num_procedures",
     "num_medications", "number_outpatient", "number_emergency",
-    "number_inpatient", "number_diagnoses",
+    "number_inpatient", "number_diagnoses","age_group",
 ]
 
 
