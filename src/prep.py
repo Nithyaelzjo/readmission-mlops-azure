@@ -15,7 +15,11 @@ def clean_data(df):
     cols_to_fill = ["medical_specialty", "race", "diag_1", "diag_2", "diag_3"]
     df[cols_to_fill] = df[cols_to_fill].fillna("Unknown")    # Blank 3
     return df
-
+def encode_age(df):
+    # "[70-80)" → "7" → 7
+    df["age_group"] = df["age"].str[1].astype(int)     # Blank 1: position of the digit
+    df = df.drop(columns=["age"])                         # Blank 2: whole-number type
+    return df
 
 def create_target(df):
     df["target"] = (df["readmitted"] == "<30").astype(int)
@@ -40,6 +44,7 @@ if __name__ == "__main__":
     args = parse_args()
     df = load_data(args.data)
     df = clean_data(df)
+    df = encode_age(df)
     df = create_target(df)
     print(f"Missing values left: {df.isna().sum().sum()}")
     save_data(df, args.output)
