@@ -5,11 +5,12 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, recall_score
 from sklearn.model_selection import train_test_split
 
-# Numeric columns only (v1). IDs like encounter_id are left out on purpose.
+# Model features (v3): numeric + age_group + binary medication flags. IDs left out on purpose.
 FEATURES = [
     "time_in_hospital", "num_lab_procedures", "num_procedures",
     "num_medications", "number_outpatient", "number_emergency",
-    "number_inpatient", "number_diagnoses","age_group",
+    "number_inpatient", "number_diagnoses", "age_group",
+    "diabetesMed", "change",                          
 ]
 
 
