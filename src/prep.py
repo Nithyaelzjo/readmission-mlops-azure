@@ -21,6 +21,11 @@ def encode_age(df):
     df = df.drop(columns=["age"])                         # Blank 2: whole-number type
     return df
 
+def encode_binary(df):
+    df["diabetesMed"] = (df["diabetesMed"] == "Yes").astype(int)
+    df["change"] = (df["change"] == "Ch").astype(int)           # Blank 2: changed value, Blank 3: type
+    return df
+
 def create_target(df):
     df["target"] = (df["readmitted"] == "<30").astype(int)
     df = df.drop(columns=["readmitted"])
@@ -45,6 +50,7 @@ if __name__ == "__main__":
     df = load_data(args.data)
     df = clean_data(df)
     df = encode_age(df)
+    df = encode_binary(df)
     df = create_target(df)
     print(f"Missing values left: {df.isna().sum().sum()}")
     save_data(df, args.output)
